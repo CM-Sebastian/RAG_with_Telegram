@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/styles.css">
+    <title>RAG Project</title>
+</head>
+<body>
+    <header class="elemento-header">
+        <div class="titulo-header">
+            <h1>Projecto RAG</h1>      
+            <h6>QWEN 2.5:1.5b</h6>      
+        </div>
+        <div class="opciones-header">
+            <button id="logoutButton" class="oculto">Cerrar sesión</button>
+        </div>
+    </header>
+    <section class="contenido-section">
+        <aside class="menu-aside">
+            <div id="login-panel">
+                <h3>Iniciar sesión</h3>
+                <input id="loginUsername" type="text" placeholder="Usuario" autocomplete="username" />
+                <input id="loginPassword" type="password" placeholder="Contraseña" autocomplete="current-password" />
+                <button id="loginButton">Ingresar</button>
+                <div id="loginError" class="error-message oculto"></div>
+            </div>
+            <nav>
+                <div id="menu-div" aria-label="Navegación principal">
+                
+                    <button id="NuevoChat">Nuevo Chat</button>
+                    <button id="CambiarRol">Cambiar Rol</button>
+
+                    <div  id="rol-div">
+                        <button id="rolReclutador" data-role="1" class="seleccionado">Reclutador</button>
+                        <button id="rolCliente" data-role="2">Cliente</button>
+                        <button id="rolEstudiante" data-role="3">Estudiante</button>
+                        <button id="rolColega" data-role="4">Colega profesional</button>
+                        <button id="rolPublico" data-role="5">Publico general</button>
+
+                    </div>
+
+                
+                </div>
+            </nav>
+        </aside>
+        <div id="chat-wrapper" class="oculto">
+            <div class="chat-div">
+                <div class="chat-cabecera">
+                    <h2>Chat</h2>
+                    <span class="estado-punto"></span>
+                </div>
+                <div class="chat-mensajes" id="chatMensajes"></div>
+                <div class="chat-entrada">
+                    <textarea id="textoMensaje" placeholder="Escribe un mensaje..." rows="1"></textarea>
+                    <button id="botonEnviar">Enviar</button>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <script src="../static/main.js"></script>
+</body>
+</html>
