@@ -1,6 +1,6 @@
 .venv/
 venv/
-rag_project/
+rag_telegram_venv/
 myenv/
 __pycache__/
 *.pyc
