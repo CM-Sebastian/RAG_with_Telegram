@@ -34,6 +34,10 @@ class AppConfig:
     debug_sources: bool = _bool_env("DEBUG_SOURCES", False)
     auth_db_path: Path = Path(os.getenv("AUTH_DB_PATH", "storage/auth/auth.db"))
 
+    #Datos de telegram
+    my_bot_token: str =  os.getenv("BOT_TOKEN")
+    telegram_url: str = os.getenv("BASE_URL")
+
     def ensure_directories(self) -> None:
         for path in (
             self.qdrant_path,
