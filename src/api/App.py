@@ -34,24 +34,42 @@ def recibirActualizaciones(offset: str):
         return None
 
 def enviarRespuesta(chat_id: str, mensaje: str):
+    if not chat_id or not mensaje:
+        raise ValueError("No existe chat_id o mensaje")
+
     try:
         parametro = {
             "chat_id": chat_id,
             "text": mensaje
         }
+
+
         respuesta = requests.post(config.telegram_url + config.my_bot_token + "/sendMessage", data=parametro)
         return respuesta.json()
     except Exception as e:
         print(f"Error al enviar algo: {e}")
         return None
 
-#Uso de RAG
-
-def seleccionarRol(chat_id):
-    enviarRespuesta(chat_id,f"Seleccione un rol (Ingrese el numero): {menu_roles()}")
 
 
+def lista_comandos(comandos: list):
+    strComandos = "Todos los comandos disponibles:\n"
+    for cmd in comandos:
+        strComandos += f"{cmd}\n"
 
+    return strComandos
+
+
+def inicio_chat():
+    chat_id = None
+    actualizacion = recibirActualizaciones(offset=None)
+    if not actualizacion:
+        return
+    
+    for msg in actualizacion:
+        chat_id = msg["message"]["from"]["id"]
+
+    enviarRespuesta(chat_id,"Inicio del chat, use: /help para listar los comandos")
 
 
 
@@ -63,13 +81,19 @@ def main():
     #Datos necesarios para el chat
     offset = None
     chat_id = None
+    comandos =  [
+            
+            "/help: Ayuda",
+            "/roles: Mostrar roles"
 
+    ]
     try:
         rag = PersonalRAG(config)
     except Exception as e:
         enviarRespuesta(chat_id, f"Sucedio un error:\n{e}")
 
     try:
+        inicio_chat()
         while True:
             actualizacion = recibirActualizaciones(offset)
             for msg in actualizacion:
@@ -77,11 +101,15 @@ def main():
                     offset = msg["update_id"]
                     chat_id = msg["message"]["from"]["id"]
                     print(msg)
+
                 else:
                     continue
-
                 
                 match msg["message"]["text"]:
+                    case "/help":
+                        enviarRespuesta(chat_id,lista_comandos(comandos))
+                    case "/roles":
+                        enviarRespuesta(chat_id,f"Seleccione un rol (Ingrese el numero):\n{menu_roles()}")
                     case "/1":
                         rol = get_role("1")
                         enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
@@ -97,12 +125,11 @@ def main():
                     case "/5":
                         rol = get_role("5")
                         enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
-                    case "/3":
+                    case "/6":
                         rol = get_role("6")
                         enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
-                    case "/roles":
-                        seleccionarRol(chat_id)
                     case _:
+                        enviarRespuesta(chat_id,"...")
                         respuestaIA = rag.ask(msg["message"]["text"],rol)
                         enviarRespuesta(chat_id,respuestaIA["answer"])
                     
