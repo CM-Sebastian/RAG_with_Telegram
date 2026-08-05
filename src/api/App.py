@@ -9,8 +9,7 @@ import time
 #Dependencias del RAG
 from src.config import AppConfig
 from src.rag import PersonalRAG
-from src.roles import get_role
-from ..roles import get_role, menu_roles
+from src.roles import get_role, menu_roles
 
 
 logger = logging.getLogger("rag_app")
@@ -60,6 +59,11 @@ def lista_comandos(comandos: list):
     return strComandos
 
 
+def usuario_nombre(msg: dict) -> str:
+    user = msg.get("message", {}).get("from", {})
+    return user.get("username") or user.get("first_name") or "Usuario"
+
+
 def inicio_chat():
     chat_id = None
     actualizacion = recibirActualizaciones(offset=None)
@@ -97,40 +101,67 @@ def main():
         while True:
             actualizacion = recibirActualizaciones(offset)
             for msg in actualizacion:
-                if msg["update_id"] != offset:
-                    offset = msg["update_id"]
-                    chat_id = msg["message"]["from"]["id"]
-                    print(msg)
-
-                else:
+                if msg["update_id"] == offset:
                     continue
-                
+
+                offset = msg["update_id"]
+                chat_id = msg["message"]["from"]["id"]
+                print(msg)
+
+                if not msg:
+                    continue
+
+                username = usuario_nombre(msg)
                 match msg["message"]["text"]:
+                    case "/start":
+                        enviarRespuesta(chat_id, f"Hola {username}, bienvenido al bot. Usa /help para ver los comandos disponibles.")
                     case "/help":
                         enviarRespuesta(chat_id,lista_comandos(comandos))
                     case "/roles":
                         enviarRespuesta(chat_id,f"Seleccione un rol (Ingrese el numero):\n{menu_roles()}")
                     case "/1":
                         rol = get_role("1")
-                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
                     case "/2":
                         rol = get_role("2")
-                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
                     case "/3":
                         rol = get_role("3")
-                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
                     case "/4":
                         rol = get_role("4")
-                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
                     case "/5":
                         rol = get_role("5")
-                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
                     case "/6":
                         rol = get_role("6")
-                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol["label"]}")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
+                    case "/help":
+                        enviarRespuesta(chat_id,lista_comandos(comandos))
+                    case "/roles":
+                        enviarRespuesta(chat_id,f"Seleccione un rol (Ingrese el numero):\n{menu_roles()}")
+                    case "/1":
+                        rol = get_role("1")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
+                    case "/2":
+                        rol = get_role("2")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
+                    case "/3":
+                        rol = get_role("3")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
+                    case "/4":
+                        rol = get_role("4")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
+                    case "/5":
+                        rol = get_role("5")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
+                    case "/6":
+                        rol = get_role("6")
+                        enviarRespuesta(chat_id, f"Rol cambiado a: {rol['label']}")
                     case _:
                         enviarRespuesta(chat_id,"...")
-                        respuestaIA = rag.ask(msg["message"]["text"],rol)
+                        respuestaIA = rag.ask(msg["message"]["text"],rol, username)
                         enviarRespuesta(chat_id,respuestaIA["answer"])
                     
             time.sleep(1)

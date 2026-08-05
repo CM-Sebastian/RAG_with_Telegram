@@ -37,6 +37,7 @@ class AppConfig:
     #Datos de telegram
     my_bot_token: str =  os.getenv("BOT_TOKEN")
     telegram_url: str = os.getenv("BASE_URL")
+    telegram_username: str = os.getenv("TELEGRAM_USERNAME", "")
 
     def ensure_directories(self) -> None:
         for path in (

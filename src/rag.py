@@ -48,7 +48,7 @@ class PersonalRAG:
     def close(self) -> None:
         self.client.close()
 
-    def ask(self, query: str, role: dict) -> dict:
+    def ask(self, query: str, role: dict, telegram_username: str = "Kevin") -> dict:
         language = detect_language(query)
         if is_prohibited_question(query):
             return {
@@ -66,7 +66,7 @@ class PersonalRAG:
 
         query_engine = self.index.as_query_engine(
             similarity_top_k=self.config.similarity_top_k,
-            text_qa_template=build_prompt(role, language),
+            text_qa_template=build_prompt(role, language, telegram_username),
             response_mode="compact",
         )
         response = query_engine.query(query)
