@@ -11,7 +11,7 @@ __pycache__/
 storage/auth/*
 storage/qdrant/*
 storage/manifests/*
-data/raw/*
+
 data/versions/*
 !data/raw/.gitkeep
 !data/versions/.gitkeep
