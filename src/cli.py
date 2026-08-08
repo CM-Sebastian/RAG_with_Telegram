@@ -37,10 +37,20 @@ def command_check(config: AppConfig) -> int:
     table.add_column("Detalle")
     table.add_row("Python", "OK", sys.version.split()[0])
 
+    if config.llm_provider.lower() == "groq" or (config.grok_token and config.llm_provider.lower() != "ollama"):
+        table.add_row("LLM Provider", "OK (Groq)", config.groq_model)
+        if config.grok_token:
+            table.add_row("Groq Token", "OK", "Configurado en .env")
+        else:
+            table.add_row("Groq Token", "FALTA", "GROK_TOKEN/GROQ_API_KEY vacíos")
+    else:
+        table.add_row("LLM Provider", "OK (Ollama)", config.llm_model)
+
     try:
         tags = ollama_tags(config)
         table.add_row("Ollama API", "OK", config.ollama_base_url)
-        table.add_row("Modelo generativo", "OK" if model_present(tags, config.llm_model) else "FALTA", config.llm_model)
+        if config.llm_provider.lower() != "groq":
+            table.add_row("Modelo generativo", "OK" if model_present(tags, config.llm_model) else "FALTA", config.llm_model)
         table.add_row("Modelo embeddings", "OK" if model_present(tags, config.embed_model) else "FALTA", config.embed_model)
     except Exception as error:
         table.add_row("Ollama API", "ERROR", str(error))

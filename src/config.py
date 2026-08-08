@@ -4,7 +4,8 @@ import os
 
 from dotenv import load_dotenv
 
-load_dotenv()
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(PROJECT_ROOT / ".env")
 
 
 def _bool_env(name: str, default: bool = False) -> bool:
@@ -34,10 +35,15 @@ class AppConfig:
     debug_sources: bool = _bool_env("DEBUG_SOURCES", False)
     auth_db_path: Path = Path(os.getenv("AUTH_DB_PATH", "storage/auth/auth.db"))
 
-    #Datos de telegram
-    my_bot_token: str =  os.getenv("BOT_TOKEN")
+    # Datos de telegram
+    my_bot_token: str = os.getenv("BOT_TOKEN")
     telegram_url: str = os.getenv("BASE_URL")
-    telegram_username: str = os.getenv("TELEGRAM_USERNAME", "")
+
+    # API de Groq y LLM Provider
+    llm_provider: str = os.getenv("LLM_PROVIDER", "groq")
+    groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    grok_base_url: str = os.getenv("GROK_BASE_URL", "https://api.groq.com")
+    grok_token: str = os.getenv("GROK_TOKEN", "") or os.getenv("GROQ_API_KEY", "")
 
     def ensure_directories(self) -> None:
         for path in (

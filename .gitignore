@@ -22,6 +22,9 @@ data/versions/*
 *.code-workspace
 *.vscode
 
+#Ignorar node modules
+
+/node_modules
 # Python environment artifacts
 *.egg-info/
 build/

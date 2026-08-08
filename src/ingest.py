@@ -15,10 +15,20 @@ from .documents import (
 
 
 def configure_embedding(config: AppConfig) -> None:
-    Settings.embed_model = OllamaEmbedding(
-        model_name=config.embed_model,
-        base_url=config.ollama_base_url,
-    )
+    try:
+        import requests
+        res = requests.get(f"{config.ollama_base_url}/api/tags", timeout=2)
+        if res.status_code == 200:
+            Settings.embed_model = OllamaEmbedding(
+                model_name=config.embed_model,
+                base_url=config.ollama_base_url,
+            )
+            return
+    except Exception:
+        pass
+
+    from llama_index.embeddings.huggingface import HuggingFaceEmbedding
+    Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-base-en-v1.5")
 
 
 def ingest_documents(config: AppConfig, rebuild: bool = False) -> bool:

@@ -25,16 +25,28 @@ def detect_language(text: str) -> str:
 class PersonalRAG:
     def __init__(self, config: AppConfig):
         self.config = config
-        Settings.llm = Ollama(
-            model=config.llm_model,
-            base_url=config.ollama_base_url,
-            request_timeout=config.request_timeout,
-            temperature=0.1,
-        )
-        Settings.embed_model = OllamaEmbedding(
-            model_name=config.embed_model,
-            base_url=config.ollama_base_url,
-        )
+
+        provider = config.llm_provider.lower()
+        if provider == "groq" or (config.grok_token and provider != "ollama"):
+            if not config.grok_token:
+                raise ValueError("GROK_TOKEN/GROQ_API_KEY no está configurado en .env para usar Groq.")
+            from llama_index.llms.groq import Groq
+            Settings.llm = Groq(
+                model=config.groq_model,
+                api_key=config.grok_token,
+                request_timeout=config.request_timeout,
+                temperature=0.1,
+            )
+        else:
+            Settings.llm = Ollama(
+                model=config.llm_model,
+                base_url=config.ollama_base_url,
+                request_timeout=config.request_timeout,
+                temperature=0.1,
+            )
+
+        from .ingest import configure_embedding
+        configure_embedding(config)
         self.client = QdrantClient(path=str(config.qdrant_path))
         if not self.client.collection_exists(config.collection_name):
             self.client.close()
