@@ -41,7 +41,7 @@ class AppConfig:
 
     # API de Groq y LLM Provider
     llm_provider: str = os.getenv("LLM_PROVIDER", "groq")
-    groq_model: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     grok_base_url: str = os.getenv("GROK_BASE_URL", "https://api.groq.com")
     grok_token: str = os.getenv("GROK_TOKEN", "") or os.getenv("GROQ_API_KEY", "")
 
