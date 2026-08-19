@@ -107,22 +107,23 @@ def ensure_rag_index() -> PersonalRAG:
         raise
 
 
-def inicio_chat():
-    """Envía un saludo inicial si hay alguna actualización pendiente al iniciar el bot."""
+def inicio_chat() -> int | None:
+    """Consume actualizaciones iniciales pendientes si existen y retorna el siguiente offset."""
     actualizacion = recibirActualizaciones(offset=None)
     if not actualizacion:
-        return
+        return None
 
+    last_offset = None
     for msg in actualizacion:
-        chat_id = msg.get("message", {}).get("from", {}).get("id")
-        if chat_id:
-            enviarRespuesta(chat_id, "Bot RAG Activo. Usa /help para ver los comandos.")
-            break
+        update_id = msg.get("update_id")
+        if update_id is not None:
+            last_offset = update_id + 1
+
+    return last_offset
 
 
 def main():
     rol = get_role("5")  # Rol por defecto (Resumen corporativo)
-    offset = None
     comandos = [
         "/start - Mensaje de bienvenida",
         "/help - Mostrar comandos disponibles",
@@ -151,7 +152,7 @@ def main():
         sys.exit(1)
 
     try:
-        inicio_chat()
+        offset = inicio_chat()
 
         logger.info("📡 Escuchando mensajes continuamente en Telegram...")
         while True:
@@ -160,7 +161,9 @@ def main():
 
                 for msg in actualizacion:
                     update_id = msg.get("update_id")
-                    if update_id is None or update_id == offset:
+                    if update_id is None:
+                        continue
+                    if offset is not None and update_id < offset:
                         continue
 
                     offset = update_id + 1
@@ -201,7 +204,7 @@ def main():
                             enviarRespuesta(chat_id, estado)
 
                         case "/roles":
-                            enviarRespuesta(chat_id, f"🎭 Seleccione un rol ingresando el número (ej: /1):\n\n{menu_roles()}")
+                            enviarRespuesta(chat_id, f"Seleccione un rol ingresando el número (ej: /1):\n\n{menu_roles()}")
 
                         case "/1" | "/2" | "/3" | "/4" | "/5" | "/6":
                             num_rol = texto.strip().lstrip("/")

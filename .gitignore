@@ -33,3 +33,6 @@ dist/
 #Archivos que no van en un entono externo al local (borrar lo siguiente si es necesario)
 install-pyenv-win.ps1
 scripts/setup_windows.ps1
+
+#Archivos de logs
+logs/
