@@ -1,136 +1,0 @@
-2026-08-07T23:11:59: 2026-08-07 23:11:59,685 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:11:59: 2026-08-07 23:11:59,685 [INFO] rag_telegram_app: \U0001f680 Iniciando Bot de Telegram con RAG Personal
-2026-08-07T23:11:59: 2026-08-07 23:11:59,685 [INFO] rag_telegram_app: \u26a1 LLM Provider : Groq API (Online)
-2026-08-07T23:11:59: 2026-08-07 23:11:59,686 [INFO] rag_telegram_app: \U0001f9e0 Modelo LLM   : llama-3.3-70b-versatile
-2026-08-07T23:11:59: 2026-08-07 23:11:59,686 [INFO] rag_telegram_app: \U0001f50e Colecci�n    : kevin_personal_rag
-2026-08-07T23:11:59: 2026-08-07 23:11:59,686 [INFO] rag_telegram_app: \U0001f310 Telegram URL : https://api.telegram.org/bot
-2026-08-07T23:11:59: 2026-08-07 23:11:59,687 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:12:26: 2026-08-07 23:12:26,288 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:12:32: 2026-08-07 23:12:32,219 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:12:32: Applying transformations:   0%|          | 0/1 [00:00<?, ?it/s]
-2026-08-07T23:12:33: Applying transformations: 100%|##########| 1/1 [00:01<00:00,  1.21s/it]
-2026-08-07T23:12:33: Applying transformations: 100%|##########| 1/1 [00:01<00:00,  1.22s/it]
-2026-08-07T23:12:33: Generating embeddings:   0%|          | 0/3 [00:00<?, ?it/s]
-2026-08-07T23:12:38: Generating embeddings: 100%|##########| 3/3 [00:04<00:00,  1.64s/it]
-2026-08-07T23:12:38: Generating embeddings: 100%|##########| 3/3 [00:04<00:00,  1.64s/it]
-2026-08-07T23:12:38: C:\Users\Cicada\Desktop\RAG_IntroIA\rag_telegram\rag_telegram_venv\Lib\site-packages\llama_index\vector_stores\qdrant\base.py:852: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
-2026-08-07T23:12:38:   self._client.create_payload_index(
-2026-08-07T23:12:45: 2026-08-07 23:12:45,741 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:12:49: 2026-08-07 23:12:49,019 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:12:49: 2026-08-07 23:12:49,248 [INFO] rag_telegram_app: \u2705 Motor RAG e �ndice Qdrant cargados correctamente.
-2026-08-07T23:12:53: 2026-08-07 23:12:53,667 [INFO] rag_telegram_app: \U0001f4e1 Escuchando mensajes continuamente en Telegram...
-2026-08-07T23:12:55: 2026-08-07 23:12:55,306 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Hola?
-2026-08-07T23:12:55: 2026-08-07 23:12:55,306 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:13:01: 2026-08-07 23:13:01,661 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:13:01: 2026-08-07 23:13:01,694 [INFO] rag_telegram_app: \u2705 Respuesta generada en 4.74 segundos para @Sebasti�n
-2026-08-07T23:13:03: 2026-08-07 23:13:03,494 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Hi
-2026-08-07T23:13:03: 2026-08-07 23:13:03,494 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:13:06: 2026-08-07 23:13:06,157 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:13:06: 2026-08-07 23:13:06,159 [INFO] rag_telegram_app: \u2705 Respuesta generada en 0.82 segundos para @Sebasti�n
-2026-08-07T23:13:25: 2026-08-07 23:13:25,822 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Sabes d�nde estudia Sebasti�n?
-2026-08-07T23:13:25: 2026-08-07 23:13:25,822 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:13:29: 2026-08-07 23:13:29,197 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:13:29: 2026-08-07 23:13:29,200 [INFO] rag_telegram_app: \u2705 Respuesta generada en 1.72 segundos para @Sebasti�n
-2026-08-07T23:14:59: 2026-08-07 23:14:59,937 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: \u2049
-2026-08-07T23:14:59: 2026-08-07 23:14:59,937 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:15:01: 2026-08-07 23:15:01,393 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:15:01: 2026-08-07 23:15:01,397 [INFO] rag_telegram_app: \u2705 Respuesta generada en 0.38 segundos para @Sebasti�n
-2026-08-07T23:15:24: 2026-08-07 23:15:24,802 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Puedes darme m�s informaci�n sobre ti?
-2026-08-07T23:15:24: 2026-08-07 23:15:24,802 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:15:27: 2026-08-07 23:15:27,485 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:15:27: 2026-08-07 23:15:27,488 [INFO] rag_telegram_app: \u2705 Respuesta generada en 1.57 segundos para @Sebasti�n
-2026-08-07T23:16:04: 2026-08-07 23:16:04,641 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Espec�ficamente en que universidad estudia Sebasti�n?
-2026-08-07T23:16:04: 2026-08-07 23:16:04,641 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:16:06: 2026-08-07 23:16:06,305 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:16:06: 2026-08-07 23:16:06,309 [INFO] rag_telegram_app: \u2705 Respuesta generada en 0.54 segundos para @Sebasti�n
-2026-08-07T23:17:50: 2026-08-07 23:17:50,695 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /start
-2026-08-07T23:19:11: 2026-08-07 23:19:11,716 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /help
-2026-08-07T23:19:19: 2026-08-07 23:19:19,262 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /status
-2026-08-07T23:20:14: 2026-08-07 23:20:14,527 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /2
-2026-08-07T23:20:14: 2026-08-07 23:20:14,527 [INFO] rag_telegram_app: \U0001f3ad Rol cambiado a: Cliente potencial por @Sebasti�n
-2026-08-07T23:20:28: 2026-08-07 23:20:28,688 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /6
-2026-08-07T23:20:28: 2026-08-07 23:20:28,689 [INFO] rag_telegram_app: \U0001f3ad Rol cambiado a: Jefe empresarial por @Sebasti�n
-2026-08-07T23:20:38: 2026-08-07 23:20:38,545 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /3
-2026-08-07T23:20:38: 2026-08-07 23:20:38,547 [INFO] rag_telegram_app: \U0001f3ad Rol cambiado a: Estudiante por @Sebasti�n
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: \U0001f680 Iniciando Bot de Telegram con RAG Personal
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: \u26a1 LLM Provider : Groq API (Online)
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: \U0001f9e0 Modelo LLM   : llama-3.3-70b-versatile
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: \U0001f50e Colecci�n    : kevin_personal_rag
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: \U0001f310 Telegram URL : https://api.telegram.org/bot
-2026-08-07T23:26:00: 2026-08-07 23:26:00,799 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:26:13: 2026-08-07 23:26:13,196 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:26:16: 2026-08-07 23:26:16,159 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:26:16: Applying transformations:   0%|          | 0/1 [00:00<?, ?it/s]
-2026-08-07T23:26:16: Applying transformations: 100%|##########| 1/1 [00:00<00:00,  2.69it/s]
-2026-08-07T23:26:16: Applying transformations: 100%|##########| 1/1 [00:00<00:00,  2.68it/s]
-2026-08-07T23:26:16: Generating embeddings:   0%|          | 0/3 [00:00<?, ?it/s]
-2026-08-07T23:26:18: Generating embeddings: 100%|##########| 3/3 [00:01<00:00,  1.87it/s]
-2026-08-07T23:26:18: Generating embeddings: 100%|##########| 3/3 [00:01<00:00,  1.86it/s]
-2026-08-07T23:26:18: C:\Users\Cicada\Desktop\RAG_IntroIA\rag_telegram\rag_telegram_venv\Lib\site-packages\llama_index\vector_stores\qdrant\base.py:852: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
-2026-08-07T23:26:18:   self._client.create_payload_index(
-2026-08-07T23:26:23: 2026-08-07 23:26:23,395 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:26:25: 2026-08-07 23:26:25,576 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:26:25: 2026-08-07 23:26:25,624 [INFO] rag_telegram_app: \u2705 Motor RAG e �ndice Qdrant cargados correctamente.
-2026-08-07T23:26:27: 2026-08-07 23:26:27,686 [INFO] rag_telegram_app: \U0001f4e1 Escuchando mensajes continuamente en Telegram...
-2026-08-07T23:26:28: 2026-08-07 23:26:28,695 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /start
-2026-08-07T23:26:45: 2026-08-07 23:26:45,501 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /help
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: \U0001f680 Iniciando Bot de Telegram con RAG Personal
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: \u26a1 LLM Provider : Groq API (Online)
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: \U0001f9e0 Modelo LLM   : llama-3.3-70b-versatile
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: \U0001f50e Colecci�n    : kevin_personal_rag
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: \U0001f310 Telegram URL : https://api.telegram.org/bot
-2026-08-07T23:28:32: 2026-08-07 23:28:32,620 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:28:45: 2026-08-07 23:28:45,022 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:28:48: 2026-08-07 23:28:48,099 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:28:48: Applying transformations:   0%|          | 0/1 [00:00<?, ?it/s]
-2026-08-07T23:28:48: Applying transformations: 100%|##########| 1/1 [00:00<00:00,  2.61it/s]
-2026-08-07T23:28:48: Applying transformations: 100%|##########| 1/1 [00:00<00:00,  2.60it/s]
-2026-08-07T23:28:48: Generating embeddings:   0%|          | 0/3 [00:00<?, ?it/s]
-2026-08-07T23:28:50: Generating embeddings: 100%|##########| 3/3 [00:01<00:00,  2.05it/s]
-2026-08-07T23:28:50: Generating embeddings: 100%|##########| 3/3 [00:01<00:00,  2.05it/s]
-2026-08-07T23:28:50: C:\Users\Cicada\Desktop\RAG_IntroIA\rag_telegram\rag_telegram_venv\Lib\site-packages\llama_index\vector_stores\qdrant\base.py:852: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
-2026-08-07T23:28:50:   self._client.create_payload_index(
-2026-08-07T23:28:55: 2026-08-07 23:28:55,198 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:28:57: 2026-08-07 23:28:57,545 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:28:57: 2026-08-07 23:28:57,596 [INFO] rag_telegram_app: \u2705 Motor RAG e �ndice Qdrant cargados correctamente.
-2026-08-07T23:28:59: 2026-08-07 23:28:59,705 [INFO] rag_telegram_app: \U0001f4e1 Escuchando mensajes continuamente en Telegram...
-2026-08-07T23:29:00: 2026-08-07 23:29:00,641 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: /status
-2026-08-07T23:29:09: 2026-08-07 23:29:09,565 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Can you talk about someone?
-2026-08-07T23:29:09: 2026-08-07 23:29:09,565 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:29:12: 2026-08-07 23:29:12,870 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:29:12: 2026-08-07 23:29:12,881 [INFO] rag_telegram_app: \u2705 Respuesta generada en 2.19 segundos para @Sebasti�n
-2026-08-07T23:31:07: 2026-08-07 23:31:07,134 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:31:07: 2026-08-07 23:31:07,134 [INFO] rag_telegram_app: \U0001f680 Iniciando Bot de Telegram con RAG Personal
-2026-08-07T23:31:07: 2026-08-07 23:31:07,135 [INFO] rag_telegram_app: \u26a1 LLM Provider : Groq API (Online)
-2026-08-07T23:31:07: 2026-08-07 23:31:07,135 [INFO] rag_telegram_app: \U0001f9e0 Modelo LLM   : llama-3.3-70b-versatile
-2026-08-07T23:31:07: 2026-08-07 23:31:07,135 [INFO] rag_telegram_app: \U0001f50e Colecci�n    : kevin_personal_rag
-2026-08-07T23:31:07: 2026-08-07 23:31:07,135 [INFO] rag_telegram_app: \U0001f310 Telegram URL : https://api.telegram.org/bot
-2026-08-07T23:31:07: 2026-08-07 23:31:07,135 [INFO] rag_telegram_app: ==================================================
-2026-08-07T23:31:19: 2026-08-07 23:31:19,452 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:31:22: 2026-08-07 23:31:22,318 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:31:22: Applying transformations:   0%|          | 0/1 [00:00<?, ?it/s]
-2026-08-07T23:31:23: Applying transformations: 100%|##########| 1/1 [00:00<00:00,  1.83it/s]
-2026-08-07T23:31:23: Applying transformations: 100%|##########| 1/1 [00:00<00:00,  1.83it/s]
-2026-08-07T23:31:23: Generating embeddings:   0%|          | 0/3 [00:00<?, ?it/s]
-2026-08-07T23:31:24: Generating embeddings: 100%|##########| 3/3 [00:01<00:00,  2.06it/s]
-2026-08-07T23:31:24: Generating embeddings: 100%|##########| 3/3 [00:01<00:00,  2.06it/s]
-2026-08-07T23:31:24: C:\Users\Cicada\Desktop\RAG_IntroIA\rag_telegram\rag_telegram_venv\Lib\site-packages\llama_index\vector_stores\qdrant\base.py:852: UserWarning: Payload indexes have no effect in the local Qdrant. Please use server Qdrant if you need payload indexes.
-2026-08-07T23:31:24:   self._client.create_payload_index(
-2026-08-07T23:31:29: 2026-08-07 23:31:29,631 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: BAAI/bge-base-en-v1.5
-2026-08-07T23:31:31: 2026-08-07 23:31:31,687 [INFO] sentence_transformers.SentenceTransformer: 2 prompts are loaded, with the keys: ['query', 'text']
-2026-08-07T23:31:31: 2026-08-07 23:31:31,733 [INFO] rag_telegram_app: \u2705 Motor RAG e �ndice Qdrant cargados correctamente.
-2026-08-07T23:31:33: 2026-08-07 23:31:33,819 [INFO] rag_telegram_app: \U0001f4e1 Escuchando mensajes continuamente en Telegram...
-2026-08-07T23:31:34: 2026-08-07 23:31:34,785 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Sure
-2026-08-07T23:31:34: 2026-08-07 23:31:34,785 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:31:37: 2026-08-07 23:31:37,675 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:31:37: 2026-08-07 23:31:37,687 [INFO] rag_telegram_app: \u2705 Respuesta generada en 1.79 segundos para @Sebasti�n
-2026-08-07T23:31:59: 2026-08-07 23:31:59,423 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: ?
-2026-08-07T23:31:59: 2026-08-07 23:31:59,423 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:32:00: 2026-08-07 23:32:00,939 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:32:00: 2026-08-07 23:32:00,941 [INFO] rag_telegram_app: \u2705 Respuesta generada en 0.42 segundos para @Sebasti�n
-2026-08-07T23:32:28: 2026-08-07 23:32:28,690 [INFO] rag_telegram_app: \U0001f4e9 Mensaje recibido de @Sebasti�n [Chat ID 8771896061]: Wassup?
-2026-08-07T23:32:28: 2026-08-07 23:32:28,690 [INFO] rag_telegram_app: \u26a1 Procesando consulta RAG con Groq para @Sebasti�n...
-2026-08-07T23:32:30: 2026-08-07 23:32:30,229 [INFO] httpx: HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2026-08-07T23:32:30: 2026-08-07 23:32:30,232 [INFO] rag_telegram_app: \u2705 Respuesta generada en 0.42 segundos para @Sebasti�n
